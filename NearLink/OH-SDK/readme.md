@@ -1,52 +1,52 @@
-# 获取 WS63 OpenHarmony SDK
+# Obtaining the WS63 OpenHarmony SDK
 
-WS63 OpenHarmony SDK 请联系淘宝客户获取, 获得SDK后,请在Linux环境下解压
+Please contact our Taobao customer service to obtain the WS63 OpenHarmony SDK. After obtaining the SDK, decompress it in a Linux environment:
 ```
 tar -xvf oh_sdk_XXXXXX.tar.gz
 ```
 
 
 
-# 准备事项
-1. 请使用[华为云镜像](http://repo.huaweicloud.com/ubuntu-releases/)下载Ubuntu 18.04或Ubuntu 20.04并安装, 建议使用Ubuntu 20.04；
-2. Ubuntu安装完成后请将apt源更改为国内源，用来提高下载速度；
-3. Ubuntu安装完成后请将pip源更改为国内源，用来提高下载速度。
+# Preparations
+1. Download and install Ubuntu 18.04 or Ubuntu 20.04 using the [Huawei Cloud Mirror](http://repo.huaweicloud.com/ubuntu-releases/), Ubuntu 20.04 is recommended;
+2. After Ubuntu installation, change the apt source to a domestic mirror to improve download speed;
+3. After Ubuntu installation, change the pip source to a domestic mirror to improve download speed.
 
 
 
 
-# 安装库和工具集
+# Installing Libraries and Tool Sets
 
-1. 使用如下apt-get命令安装后续操作所需的库和工具： 
+1. Use the following apt-get command to install the required libraries and tools: 
 
 ```
 sudo apt-get update && sudo apt-get install cmake binutils binutils-dev git git-lfs gnupg flex bison gperf build-essential zip curl zlib1g-dev gcc-multilib g++-multilib gcc-arm-linux-gnueabi libc6-dev-i386 libc6-dev-amd64 lib32ncurses5-dev x11proto-core-dev libx11-dev lib32z1-dev ccache libgl1-mesa-dev libxml2-utils xsltproc unzip m4 bc gnutls-bin python3.8 python3-pip ruby genext2fs device-tree-compiler make libffi-dev e2fsprogs pkg-config perl openssl libssl-dev libelf-dev libdwarf-dev u-boot-tools mtd-utils cpio doxygen liblz4-tool openjdk-8-jre gcc g++ texinfo dosfstools mtools default-jre default-jdk libncurses5 apt-utils wget scons python3.8-distutils tar rsync git-core libxml2-dev lib32z-dev grsync xxd libglib2.0-dev libpixman-1-dev kmod jfsutils reiserfsprogs xfsprogs squashfs-tools pcmciautils quota ppp libtinfo-dev libtinfo5 libncurses5-dev libncursesw5 libstdc++6 gcc-arm-none-eabi vim ssh locales libxinerama-dev libxcursor-dev libxrandr-dev libxi-dev
 ```
-	- 出现The following packages have unmet dependencies依赖包冲突的警告时，请将 gcc-multilib、g++-multilib、gcc-arm-linux-gnueabi、libc6-dev-i386、libc6-dev-amd64、lib32ncurses5-dev等库单独安装
-	- 若您使用的是Ubuntu20及以上版本，由于gcc-multilib和gcc-arm-linux-gnueabi互斥，请勿安装gcc-arm-linux-gnueabi。
+	- If a warning about "The following packages have unmet dependencies" appears, install the conflicting libraries such as gcc-multilib, g++-multilib, gcc-arm-linux-gnueabi, libc6-dev-i386, libc6-dev-amd64, lib32ncurses5-dev, etc. individually.
+	- If you are using Ubuntu 20 or later, do NOT install gcc-arm-linux-gnueabi, as gcc-multilib and gcc-arm-linux-gnueabi are mutually exclusive.
 	
 	
 
 
-2. 将Python 3.8设置为默认Python版本
+2. Set Python 3.8 as the default Python version
 
-	查看Python 3.8的位置
+	Check the location of Python 3.8
 ```
 which python3.8
 ```
 
-   将Python和Python3切换为Python 3.8
+   Switch Python and Python3 to Python 3.8
 ```
-sudo update-alternatives --install /usr/bin/python python {Python 3.8 路径} 1    #{Python 3.8 路径}为上一步查看的Python 3.8的位置
-sudo update-alternatives --install /usr/bin/python3 python3 {Python 3.8 路径} 1   #{Python 3.8 路径}为上一步查看的Python 3.8的位置
+sudo update-alternatives --install /usr/bin/python python {Python 3.8 path} 1    #{Python 3.8 path} is the location of Python 3.8 from the previous step
+sudo update-alternatives --install /usr/bin/python3 python3 {Python 3.8 path} 1   #{Python 3.8 path} is the location of Python 3.8 from the previous step
 ```
 
 
 
 
-# 安装编译工具
+# Installing Build Tools
 
-1. 在源码根目录下载pre软件
+1. Download prebuilt software in the source root directory
 ```
 ./build/prebuilts_download.sh
 ```
@@ -56,7 +56,7 @@ sudo update-alternatives --install /usr/bin/python3 python3 {Python 3.8 路径} 
 ```
 python3 -m pip install --user build/hb
 ```
-如果hb工具安装失败或者版本不对可以先卸载再重装
+If the hb tool installation fails or the version is incorrect, you can uninstall and reinstall it
 
 ```
 python3 -m pip uninstall ohos-build
@@ -68,59 +68,59 @@ python3 -m pip uninstall ohos-build
 vim ~/.bashrc
 ```
 
-   将**{工程根目录}**替换为代码根目录，并将以下命令拷贝到**.bashrc**文件的最后一行，保存并退出。
+   Replace **{project root directory}** with the actual code root directory, copy the following commands to the last line of the **.bashrc** file, save and exit.
 
 ```
-export PATH=/{工程根目录}/device/soc/hisilicon/ws63v100/sdkv100/tools/bin/compiler/riscv/cc_riscv32_musl_b090/cc_riscv32_musl/bin:$PATH
+export PATH=/{project root directory}/device/soc/hisilicon/ws63v100/sdkv100/tools/bin/compiler/riscv/cc_riscv32_musl_b090/cc_riscv32_musl/bin:$PATH
 export PATH=~/.local/bin:$PATH
 ```
 
-   执行如下命令更新环境变量。
+   Run the following command to update environment variables.
 
 ```
 source ~/.bashrc
 ```
 
-4. 安装python依赖
+4. Install Python dependencies
 ```
 python3 -m pip install pycparser
 ```
 
 
-# 编译工程
+# Building the Project
 
 ###### nearlink_dk_3863
 
-1. 设置编译产品
+1. Set the build product
 
 ```
 hb set -p nearlink_dk_3863
 ```
 	
-2. 编译
+2. Build
 
 ```
 hb build -f
 ```
-3. 制品存放在以下路径
+3. The build output is located at:
 ```
 out/nearlink_dk_3863/nearlink_dk_3863/ws63-liteos-app/
 ```
 
 ###### nearlink_dk_3863_xts
 
-1. 设置编译产品
+1. Set the build product
 
 ```
 hb set -p nearlink_dk_3863_xts
 ```
 	
-2. 编译
+2. Build
 
 ```
 hb build -f  -b debug --gn-args build_xts=true
 ```
-3. 制品存放在以下路径
+3. The build output is located at:
 ```
 out/nearlink_dk_3863/nearlink_dk_3863_xts/ws63-liteos-xts/
 ```

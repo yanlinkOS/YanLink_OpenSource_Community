@@ -1,20 +1,20 @@
 # NearLink
 
-#### 介绍
-润和软件星闪开源项目
+#### Introduction
+YanLink NearLink Open Source Project
 
-#### 仓库目录结构如下:
+#### Repository Directory Structure:
 ```
 near-link
-|---NearLink_DK_WS63                # WS63星闪开发板产品说明书和规格说明书
-|---NearLink_DK_WS63E               # WS63E星闪开发板产品说明书和规格说明书
-|---NearLink_Pi_IOT                 # 星闪派物联网开发套件使用说明书和规格说明书
-|---OH-SDK                          # WS63-OH-SDK
-|---demo                            # WS63开发板测试例程
-  |---easy_wifi_demo                # wifi功能测试例程
-  |---hello_world_demo              # i2c功能测试例程 
-  |---led_demo                      # gpio功能测试例程 
+|---NearLink_DK_YL63                # YL63 NearLink Dev Board Product Manual & Specification
+|---NearLink_DK_YL63E               # YL63E NearLink Dev Board Product Manual & Specification
+|---NearLink_Pi_IOT                 # NearLink Pi IoT Development Kit User Manual & Specification
+|---OH-SDK                          # YL63-OH-SDK
+|---demo                            # YL63 Dev Board Test Examples
+  |---easy_wifi_demo                # WiFi function test example
+  |---hello_world_demo              # I2C function test example
+  |---led_demo                      # GPIO function test example
 |---firmware                        
-  |---WS63                          # WS63开发板烧录固件
-|---tools                           # WS63开发板烧录工具
+  |---YL63                          # YL63 Dev Board Firmware
+|---tools                           # YL63 Dev Board Flashing Tool
 ```

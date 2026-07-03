@@ -1,29 +1,29 @@
-# 串口打印实验<a name="ZH-CN_TOPIC_0000001130176841"></a>
+# UART Print Experiment <a name="ZH-CN_TOPIC_0000001130176841"></a>
 
 
-## 一、UART OH API
+## 1. UART OH API
 
-| API名称                                                      | 说明                                      |
+| API Name                                                     | Description                               |
 | ------------------------------------------------------------ | ---------------------------------------- |
-| unsigned int IoTUartInit(unsigned int id, const IotUartAttribute *param);                 | UART初始化   |
-| int IoTUartWrite(unsigned int id, const unsigned char *data, unsigned int dataLen);       | 串口发送     |
+| unsigned int IoTUartInit(unsigned int id, const IotUartAttribute *param);                 | UART initialization   |
+| int IoTUartWrite(unsigned int id, const unsigned char *data, unsigned int dataLen);       | UART send     |
 
 
-## 二、如何编译
+## 2. How to Compile
 
-1. 将demo_uart目录复制到本地openharmony源码的applications\sample\wifi-iot\app目录下
+1. Copy the `demo_uart` directory to the `applications\sample\wifi-iot\app` directory of the local OpenHarmony source code
 
-2. 修改openharmony的`applications\sample\wifi-iot\app\BUILD.gn`文件：
-   * 将其中的 features 改为：
+2. Modify the `applications\sample\wifi-iot\app\BUILD.gn` file in OpenHarmony:
+   * Change the features to:
    ```
     features = [
         "demo_uart:demo_uart",
     ]
    ```
 
-3. 修改`device\soc\hisilicon\ws63v100\sdkv100\libs_url\ws63\cmake\ohos.cmake`文件添加 `"demo_uart"`，如下：
+3. Modify the `device\soc\hisilicon\YL63v100\sdkv100\libs_url\YL63\cmake\ohos.cmake` file to add `"demo_uart"`, as follows:
     ```
-    elseif(${TARGET_COMMAND} MATCHES "ws63-liteos-app")
+    elseif(${TARGET_COMMAND} MATCHES "YL63-liteos-app")
     set(COMPONENT_LIST "begetutil"   "hilog_lite_static" "samgr_adapter" "bootstrap" "fsmanager_static" "hal_update_static" "hilog_static" "inithook"   "samgr_source"
             "broadcast" "hal_file_static"   "init_log"  "native_file" "udidcomm"
             "cjson_static" "hal_sys_param" "hichainsdk" "hota" "init_utils"  "param_client_lite"
@@ -32,10 +32,10 @@
     endif()
     ```
 
-4. 修改`device\soc\hisilicon\ws63v100\sdkv100\build\config\target_config\ws63\config.py`文件在`'ws63-liteos-app'`中`'ram_component': []'`添加 `"demo_uart"`，如下：
+4. Modify the `device\soc\hisilicon\YL63v100\sdkv100\build\config\target_config\YL63\config.py` file to add `"demo_uart"` to `'ram_component': []'` in `'YL63-liteos-app'`, as follows:
    ```
-       'ws63-liteos-app': {
-        'base_target_name': 'target_ws63_app_rom_template',
+       'YL63-liteos-app': {
+        'base_target_name': 'target_YL63_app_rom_template',
         'os': 'liteos',
         'defines': [
             ......
@@ -50,7 +50,7 @@
             "-DBOARD_ASIC", '-DPRE_ASIC',
         ],
         'application': 'application',
-        'bin_name': 'ws63-liteos-app',
+        'bin_name': 'YL63-liteos-app',
         'smaller': True,
         'hso_enable_bt': True,
         'hso_enable': True,
@@ -60,10 +60,10 @@
         'copy_files_to_interim': True
     },
    ```
-5. 在openharmony源码目录下执行：`hb build -f`
+5. Execute in the OpenHarmony source code root directory: `hb build -f`
 
 
 
-## 三、运行结果
+## 3. Result
 
-烧录文件后，按下reset按键，波特率为115200，串口1和串口2会打印串口接收到的数据。
+After flashing the firmware, press the reset button. The baud rate is 115200. UART1 and UART2 will print the data received via serial.

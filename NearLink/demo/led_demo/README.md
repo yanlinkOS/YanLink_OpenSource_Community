@@ -1,29 +1,29 @@
-# Led实验<a name="ZH-CN_TOPIC_0000001130176841"></a>
+# LED Experiment <a name="ZH-CN_TOPIC_0000001130176841"></a>
 
-## 一、GPIO API
+## 1. GPIO API
 
-| API名称                                                      | 说明                                                         |
+| API Name                                                     | Description                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| unsigned int GpioInit(void);                                 | GPIO模块初始化                                               |
-| unsigned int GpioSetDir(WifiIotGpioIdx id, WifiIotGpioDir dir); | 设置GPIO引脚方向，id参数用于指定引脚，dir参数用于指定输入或输出 |
-| unsigned int GpioSetOutputVal(WifiIotGpioIdx id, WifiIotGpioValue val); | 设置GPIO引脚的输出状态，id参数用于指定引脚，val参数用于指定高电平或低电平 |
-| unsigned int IoSetFunc(WifiIotIoName id, unsigned char val); | 设置引脚功能，id参数用于指定引脚，val用于指定引脚功能        |
-| unsigned int GpioDeinit(void);                               | 解除GPIO模块初始化           
+| unsigned int GpioInit(void);                                 | Initialize GPIO module                                       |
+| unsigned int GpioSetDir(WifiIotGpioIdx id, WifiIotGpioDir dir); | Set GPIO pin direction, id parameter specifies the pin, dir specifies input or output |
+| unsigned int GpioSetOutputVal(WifiIotGpioIdx id, WifiIotGpioValue val); | Set GPIO pin output state, id parameter specifies the pin, val specifies high or low level |
+| unsigned int IoSetFunc(WifiIotIoName id, unsigned char val); | Set pin function, id parameter specifies the pin, val specifies the pin function |
+| unsigned int GpioDeinit(void);                               | Deinitialize GPIO module           
 
-## 二、如何编译
+## 2. How to Compile
 
-1. 将led_demo目录复制到本地openharmony源码的applications\sample\wifi-iot\app目录下
+1. Copy the `led_demo` directory to the `applications\sample\wifi-iot\app` directory of the local OpenHarmony source code
 
-2. 修改openharmony的`applications\sample\wifi-iot\app\BUILD.gn`文件：
-   * 将其中的 features 改为：
+2. Modify the `applications\sample\wifi-iot\app\BUILD.gn` file in OpenHarmony:
+   * Change the features to:
     features = [
         "led_demo:ledDemo",
     ]
 
-3. 修改`device\soc\hisilicon\ws63v100\sdkv100\libs_url\ws63\cmake\ohos.cmake`文件添加 `"ledDemo"`，如下：
+3. Modify the `device\soc\hisilicon\YL63v100\sdkv100\libs_url\YL63\cmake\ohos.cmake` file to add `"ledDemo"`, as follows:
 
     ```
-    elseif(${TARGET_COMMAND} MATCHES "ws63-liteos-app")
+    elseif(${TARGET_COMMAND} MATCHES "YL63-liteos-app")
     set(COMPONENT_LIST "begetutil"   "hilog_lite_static" "samgr_adapter" "bootstrap" "fsmanager_static" "hal_update_static" "hilog_static" "inithook"   "samgr_source"
             "broadcast" "hal_file_static"   "init_log"  "native_file" "udidcomm"
             "cjson_static" "hal_sys_param" "hichainsdk" "hota" "init_utils"  "param_client_lite"
@@ -32,12 +32,12 @@
     endif()
     ```
 
-4. 修改`device\soc\hisilicon\ws63v100\sdkv100\build\config\target_config\ws63\config.py`文件在`'ws63-liteos-app'`中`'ram_component': []'`添加 `"ledDemo"`，如下：
+4. Modify the `device\soc\hisilicon\YL63v100\sdkv100\build\config\target_config\YL63\config.py` file to add `"ledDemo"` to `'ram_component': []'` in `'YL63-liteos-app'`, as follows:
 
     ```
 
-    'ws63-liteos-app': {
-        'base_target_name': 'target_ws63_app_rom_template',
+    'YL63-liteos-app': {
+        'base_target_name': 'target_YL63_app_rom_template',
         'os': 'liteos',
         'defines': [
             ......
@@ -52,7 +52,7 @@
             "-DBOARD_ASIC", '-DPRE_ASIC',
         ],
         'application': 'application',
-        'bin_name': 'ws63-liteos-app',
+        'bin_name': 'YL63-liteos-app',
         'smaller': True,
         'hso_enable_bt': True,
         'hso_enable': True,
@@ -64,8 +64,8 @@
 
     ```
 
-5. 在openharmony源码目录下执行：`hb build -f`
+5. Execute in the OpenHarmony source code root directory: `hb build -f`
 
-## 三、运行结果
+## 3. Result
 
-烧录文件后，按下reset按键，会发现智能（炫彩）灯板RGB灯循环亮起（GPIO7\GPIO10\GPIO11）。
+After flashing the firmware, press the reset button. The RGB LEDs on the smart (colorful) LED board will light up in a loop (GPIO7, GPIO10, GPIO11).

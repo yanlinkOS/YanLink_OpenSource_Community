@@ -1,99 +1,99 @@
-# WIFI连接&WIFI热点实验<a name="ZH-CN_TOPIC_0000001130176841"></a>
+# WiFi Connection & WiFi Hotspot Experiment <a name="ZH-CN_TOPIC_0000001130176841"></a>
 
 
-## OpenharmonySTA模式原始API接口
+## OpenHarmony STA Mode Raw API Interface
 
-使用Openharmony原始WiFI API接口进行编程，STA模式需要使用原始STA接口以及一些DHCP客户端接口。
+Programming using the OpenHarmony raw WiFi API interface. STA mode requires the use of raw STA interfaces as well as some DHCP client interfaces.
 
-### STA模式
+### STA Mode
 
-OpenharmonyWiFi STA模式的API接口有：
+OpenHarmony WiFi STA mode API interfaces:
 
-| API                                                          | 功能说明                                |
+| API                                                          | Description                           |
 | ------------------------------------------------------------ | --------------------------------------- |
-| `WifiErrorCode EnableWifi(void);`                            | 开启STA                                 |
-| `WifiErrorCode DisableWifi(void);`                           | 关闭STA                                 |
-| `int IsWifiActive(void);`                                    | 查询STA是否已开启                       |
-| `WifiErrorCode Scan(void);`                                  | 触发扫描                                |
-| `WifiErrorCode GetScanInfoList(WifiScanInfo* result, unsigned int* size);` | 获取扫描结果                            |
-| `WifiErrorCode AddDeviceConfig(const WifiDeviceConfig* config, int* result);` | 添加热点配置，成功会通过result传出netId |
-| `WifiErrorCode GetDeviceConfigs(WifiDeviceConfig* result, unsigned int* size);` | 获取本机所有热点配置                    |
-| `WifiErrorCode RemoveDevice(int networkId);`                 | 删除热点配置                            |
-| `WifiErrorCode ConnectTo(int networkId);`                    | 连接到热点                              |
-| `WifiErrorCode Disconnect(void);`                            | 断开热点连接                            |
-| `WifiErrorCode GetLinkedInfo(WifiLinkedInfo* result);`       | 获取当前连接热点信息                    |
-| `WifiErrorCode RegisterWifiEvent(WifiEvent* event);`         | 注册事件监听                            |
-| `WifiErrorCode UnRegisterWifiEvent(const WifiEvent* event);` | 解除事件监听                            |
-| `WifiErrorCode GetDeviceMacAddress(unsigned char* result);`  | 获取Mac地址                             |
-| `WifiErrorCode AdvanceScan(WifiScanParams *params);`         | 高级搜索                                |
+| `WifiErrorCode EnableWifi(void);`                            | Enable STA                                 |
+| `WifiErrorCode DisableWifi(void);`                           | Disable STA                                 |
+| `int IsWifiActive(void);`                                    | Check if STA is already enabled                       |
+| `WifiErrorCode Scan(void);`                                  | Trigger scan                                |
+| `WifiErrorCode GetScanInfoList(WifiScanInfo* result, unsigned int* size);` | Get scan results                            |
+| `WifiErrorCode AddDeviceConfig(const WifiDeviceConfig* config, int* result);` | Add hotspot configuration, netId is returned via result on success |
+| `WifiErrorCode GetDeviceConfigs(WifiDeviceConfig* result, unsigned int* size);` | Get all local hotspot configurations                    |
+| `WifiErrorCode RemoveDevice(int networkId);`                 | Delete hotspot configuration                            |
+| `WifiErrorCode ConnectTo(int networkId);`                    | Connect to hotspot                              |
+| `WifiErrorCode Disconnect(void);`                            | Disconnect hotspot connection                            |
+| `WifiErrorCode GetLinkedInfo(WifiLinkedInfo* result);`       | Get current connected hotspot information                    |
+| `WifiErrorCode RegisterWifiEvent(WifiEvent* event);`         | Register event listener                            |
+| `WifiErrorCode UnRegisterWifiEvent(const WifiEvent* event);` | Unregister event listener                            |
+| `WifiErrorCode GetDeviceMacAddress(unsigned char* result);`  | Get MAC address                             |
+| `WifiErrorCode AdvanceScan(WifiScanParams *params);`         | Advanced scan                                |
 
 
 
-#### DHCP 客户端接口
+#### DHCP Client Interface
 
-以及DHCP客户端接口：
+And DHCP client interfaces:
 
-| API                 | 描述               |
+| API                 | Description              |
 | ------------------- | ------------------ |
-| netifapi_netif_find | 按名称查找网络接口 |
-| netifapi_dhcp_start | 启动DHCP客户端     |
-| netifapi_dhcp_stop  | 停止DHCP客户端     |
+| netifapi_netif_find | Find network interface by name |
+| netifapi_dhcp_start | Start DHCP client     |
+| netifapi_dhcp_stop  | Stop DHCP client     |
 
 
 
-### AP模式
+### AP Mode
 
-使用Openharmony原始WiFI API接口进行编程，AP模式需要使用原始AP模式接口以及一些DHCP服务端接口。
+Programming using the OpenHarmony raw WiFi API interface. AP mode requires the use of raw AP mode interfaces as well as some DHCP server interfaces.
 
-OpenharmonyWiFi STA模式的API接口有：
+OpenHarmony WiFi AP mode API interfaces:
 
-| API                                                          | 说明                 |
+| API                                                          | Description                 |
 | ------------------------------------------------------------ | -------------------- |
-| `WifiErrorCode EnableHotspot(void);`                         | 打开AP模式           |
-| `WifiErrorCode DisableHotspot(void);`                        | 关闭AP模式           |
-| `WifiErrorCode SetHotspotConfig(const HotspotConfig* config);` | 设置当前热点配置参数 |
-| `WifiErrorCode GetHotspotConfig(HotspotConfig* result);`     | 获取当前热点配置参数 |
-| `int IsHotspotActive(void);`                                 | 查询AP是否已开启     |
-| `WifiErrorCode GetStationList(StationInfo* result, unsigned int* size);` | 获取接入的设备列表   |
+| `WifiErrorCode EnableHotspot(void);`                         | Enable AP mode           |
+| `WifiErrorCode DisableHotspot(void);`                        | Disable AP mode           |
+| `WifiErrorCode SetHotspotConfig(const HotspotConfig* config);` | Set current hotspot configuration parameters |
+| `WifiErrorCode GetHotspotConfig(HotspotConfig* result);`     | Get current hotspot configuration parameters |
+| `int IsHotspotActive(void);`                                 | Check if AP is already enabled     |
+| `WifiErrorCode GetStationList(StationInfo* result, unsigned int* size);` | Get list of connected devices   |
 
 
 
-#### DHCP服务端接口
+#### DHCP Server Interface
 
-以及一些DHCP服务端接口：
+And DHCP server interfaces:
 
-| API                     | 描述                             |
+| API                     | Description                          |
 | ----------------------- | -------------------------------- |
-| netifapi_netif_set_addr | 设置当前接口的IP、网关、子网掩码 |
-| netifapi_dhcps_start    | 启动DHCP服务端                   |
-| netifapi_dhcps_stop     | 停止DHCP服务端                   |
+| netifapi_netif_set_addr | Set current interface IP, gateway, subnet mask |
+| netifapi_dhcps_start    | Start DHCP server                   |
+| netifapi_dhcps_stop     | Stop DHCP server                   |
 
 
-## 如何编译
+## How to Compile
 
-本项目下有两个示例代码，源码位于`demo`目录下；
+This project contains two sample code sets, located in the `demo` directory;
 
-1. 将easy_wifi_demo文件夹克隆到本地openharmony源码的applications\sample\wifi-iot\app目录下；
+1. Clone the `easy_wifi_demo` folder to the `applications\sample\wifi-iot\app` directory of the local OpenHarmony source code;
 
-2. 修改openharmony的`applications\sample\wifi-iot\app\BUILD.gn`文件：
-   * 将其中的 features 改为：
+2. Modify the `applications\sample\wifi-iot\app\BUILD.gn` file in OpenHarmony:
+   * Change the features to:
     features = [
         "easy_wifi_demo/demo:wifi_demo",
         "easy_wifi_demo/src:easy_wifi",
     ]
 
-3. 修改`device\soc\hisilicon\ws63v100\sdkv100\libs_url\ws63\cmake\ohos.cmake`文件添加`"wifi_demo"和"easy_wifi"`;
+3. Modify the `device\soc\hisilicon\YL63v100\sdkv100\libs_url\YL63\cmake\ohos.cmake` file to add `"wifi_demo"` and `"easy_wifi"`;
 
-4. 修改`device\soc\hisilicon\ws63v100\sdkv100\build\config\target_config\ws63\config.py`文件在`'ws63-liteos-app'`中`'ram_component': []'`添加 `"wifi_demo"和"easy_wifi"`;
+4. Modify the `device\soc\hisilicon\YL63v100\sdkv100\build\config\target_config\YL63\config.py` file to add `"wifi_demo"` and `"easy_wifi"` to `'ram_component': []'` in `'YL63-liteos-app'`;
 
-5. 设置一块开发板为sta模式，修改`applications\sample\wifi-iot\app\easy_wifi_demo\demo\BUILD.gn`，
+5. Set one development board to STA mode by modifying `applications\sample\wifi-iot\app\easy_wifi_demo\demo\BUILD.gn`:
     *  static_library("wifi_demo") {
         sources = [
             "wifi_connect_demo.c",
             #"wifi_hotspot_demo.c",
         ]
     }
-   设置另一块开发板为ap模式，修改`applications\sample\wifi-iot\app\easy_wifi_demo\demo\BUILD.gn`，
+   Set another development board to AP mode by modifying `applications\sample\wifi-iot\app\easy_wifi_demo\demo\BUILD.gn`:
     *  static_library("wifi_demo") {
         sources = [
             #"wifi_connect_demo.c",
@@ -101,6 +101,6 @@ OpenharmonyWiFi STA模式的API接口有：
         ]
     }
    
-6. 选择要编译的产品：hb set -p  nearlink_dk_3863，开始编译：hb build -f，生成的固件在`out/nearlink_dk_3863/nearlink_dk_3863/ws63-liteos-app`目录下，两块开发板需要烧录不同固件；
+6. Select the product to compile: `hb set -p nearlink_dk_3863`, start compiling: `hb build -f`. The generated firmware is in the `out/nearlink_dk_3863/nearlink_dk_3863/YL63-liteos-app` directory. The two development boards need to be flashed with different firmware;
 
-7. 重启两块ws63开发板，两块开发板会建立wifi连接，一段时间后会自动断开连接。
+7. Restart the two YL63 development boards. The two boards will establish a WiFi connection and automatically disconnect after some time.
